@@ -61,6 +61,33 @@ namespace Treemapolis {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        internal static string AboutClose {
+            get {
+                return ResourceManager.GetString("AboutClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to https://github.com/smourier/Treemapolis.
+        /// </summary>
+        internal static string AboutRepository {
+            get {
+                return ResourceManager.GetString("AboutRepository", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version {0}, {1}.
+        /// </summary>
+        internal static string AboutVersion {
+            get {
+                return ResourceManager.GetString("AboutVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Off.
         /// </summary>
         internal static string AntialiasOff {
@@ -102,6 +129,15 @@ namespace Treemapolis {
         internal static string BrowseTitle {
             get {
                 return ResourceManager.GetString("BrowseTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About Treemapolis.
+        /// </summary>
+        internal static string CaptionAbout {
+            get {
+                return ResourceManager.GetString("CaptionAbout", resourceCulture);
             }
         }
         

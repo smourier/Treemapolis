@@ -1,4 +1,4 @@
-namespace Treemapolis.Chrome;
+﻿namespace Treemapolis.Chrome;
 
 // the brushes and text formats the chrome draws with, built again only when the theme, the material or the monitor scale changes.
 public sealed class ChromeResources : IDisposable
@@ -14,7 +14,10 @@ public sealed class ChromeResources : IDisposable
     private const float _menuRadius = 6;
     private const float _menuShadow = 1;
 
+    private const float _titleFontSize = 19;
+
     public const float AppIconSize = 16;
+    public const float AppIconLargeSize = 32;
 
     private readonly List<IComObject<IDWriteInlineObject>> _trimmingSigns = [];
 
@@ -35,6 +38,7 @@ public sealed class ChromeResources : IDisposable
         CaptionRightFormat = CreateFormat(factory, _fontFamily, _captionFontSize * scale, DWRITE_TEXT_ALIGNMENT.DWRITE_TEXT_ALIGNMENT_TRAILING);
         AppNameFormat = CreateFormat(factory, _fontFamily, _captionFontSize * scale, DWRITE_TEXT_ALIGNMENT.DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_FONT_WEIGHT.DWRITE_FONT_WEIGHT_SEMI_BOLD);
         GlyphFormat = CreateFormat(factory, glyphs.Family, _glyphFontSize * scale, DWRITE_TEXT_ALIGNMENT.DWRITE_TEXT_ALIGNMENT_CENTER);
+        TitleFormat = CreateFormat(factory, _fontFamily, _titleFontSize * scale, DWRITE_TEXT_ALIGNMENT.DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_FONT_WEIGHT.DWRITE_FONT_WEIGHT_SEMI_BOLD);
         StatusFormat = factory.CreateTextFormat(_fontFamily, MathF.Round(_statusFontSize * scale), weight: DWRITE_FONT_WEIGHT.DWRITE_FONT_WEIGHT_SEMI_BOLD);
         PanelFormat = factory.CreateTextFormat(_fontFamily, MathF.Round(_panelFontSize * scale));
 
@@ -46,6 +50,7 @@ public sealed class ChromeResources : IDisposable
         var nameMetrics = name.GetMetrics();
         AppNameWidth = MathF.Ceiling(nameMetrics.widthIncludingTrailingWhitespace);
         AppIcon = CreateAppIcon(context, (int)MathF.Round(AppIconSize * scale));
+        AppIconLarge = CreateAppIcon(context, (int)MathF.Round(AppIconLargeSize * scale));
 
         CaptionBackgroundBrush = context.CreateSolidColorBrush(onMaterial ? palette.CaptionOnMaterial : palette.CaptionBackground);
         TextBrush = context.CreateSolidColorBrush(palette.Text);
@@ -79,6 +84,7 @@ public sealed class ChromeResources : IDisposable
 
     // the executable's own icon at the size of the monitor scale, null when it cannot be loaded.
     public IComObject<ID2D1Bitmap>? AppIcon { get; }
+    public IComObject<ID2D1Bitmap>? AppIconLarge { get; }
 
     // how long the last chrome frame took, which is what every hover fade advances by.
     public float ElapsedSeconds { get; set; }
@@ -91,6 +97,7 @@ public sealed class ChromeResources : IDisposable
     public IComObject<IDWriteTextFormat> CaptionRightFormat { get; }
     public IComObject<IDWriteTextFormat> AppNameFormat { get; }
     public IComObject<IDWriteTextFormat> GlyphFormat { get; }
+    public IComObject<IDWriteTextFormat> TitleFormat { get; }
     public IComObject<IDWriteTextFormat> StatusFormat { get; }
     public IComObject<IDWriteTextFormat> PanelFormat { get; }
 
@@ -201,6 +208,7 @@ public sealed class ChromeResources : IDisposable
         CaptionRightFormat.Dispose();
         AppNameFormat.Dispose();
         GlyphFormat.Dispose();
+        TitleFormat.Dispose();
         StatusFormat.Dispose();
         PanelFormat.Dispose();
         CaptionBackgroundBrush.Dispose();
@@ -222,6 +230,7 @@ public sealed class ChromeResources : IDisposable
         IslandDetailBrush.Dispose();
         ThumbBrush.Dispose();
         AppIcon?.Dispose();
+        AppIconLarge?.Dispose();
         foreach (var sign in _trimmingSigns)
         {
             sign.Dispose();

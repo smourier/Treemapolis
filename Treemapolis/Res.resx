@@ -117,7 +117,16 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-    <data name="AntialiasOff" xml:space="preserve">
+  <data name="AboutClose" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="AboutRepository" xml:space="preserve">
+    <value>https://github.com/smourier/Treemapolis</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}, {1}</value>
+  </data>
+  <data name="AntialiasOff" xml:space="preserve">
     <value>Off</value>
   </data>
   <data name="AntialiasSamples" xml:space="preserve">
@@ -131,6 +140,9 @@
   </data>
   <data name="BrowseTitle" xml:space="preserve">
     <value>Choose a folder to map</value>
+  </data>
+  <data name="CaptionAbout" xml:space="preserve">
+    <value>About Treemapolis</value>
   </data>
   <data name="CaptionBack" xml:space="preserve">
     <value>Back (Alt+Left)</value>

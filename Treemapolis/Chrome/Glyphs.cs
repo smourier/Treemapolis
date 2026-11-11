@@ -24,6 +24,7 @@ public sealed class Glyphs
         Check = modern ? (char)0xE73E : '✓';
         Submenu = modern ? (char)0xE76C : '❯';
         Search = modern ? (char)0xE721 : '⌕';
+        Info = modern ? (char)0xE946 : 'ℹ';
     }
 
     public string Family { get; }
@@ -39,6 +40,7 @@ public sealed class Glyphs
     public char Check { get; }
     public char Submenu { get; }
     public char Search { get; }
+    public char Info { get; }
 
     private static bool HasFamily(IComObject<IDWriteFactory> factory, string name)
     {

@@ -13,4 +13,5 @@ public enum CaptionButton
     Search,
     Elevate,
     Settings,
+    About,
 }

@@ -1,4 +1,4 @@
-namespace Treemapolis.Chrome;
+﻿namespace Treemapolis.Chrome;
 
 // the window draws its own caption. the standard one is removed by taking the whole window as client area in WM_NCCALCSIZE,
 // and what Windows still needs to know, the drag area and the three window buttons, is handed back through WM_NCHITTEST.
@@ -35,6 +35,7 @@ public sealed class TitleBar : Control
     // one per button in drawing order, so each fades on its own rather than the row flashing together.
     private readonly HoverAnimation[] _navigationHovers = new HoverAnimation[_navigation.Length];
     private HoverAnimation _gearHover;
+    private HoverAnimation _aboutHover;
     private HoverAnimation _elevateHover;
     private HoverAnimation _minimizeHover;
     private HoverAnimation _maximizeHover;
@@ -87,6 +88,7 @@ public sealed class TitleBar : Control
             CaptionButton.Search => Res.CaptionSearch,
             CaptionButton.Elevate => IsElevated ? Res.CaptionElevated : Res.CaptionElevate,
             CaptionButton.Settings => Res.CaptionSettings,
+            CaptionButton.About => Res.CaptionAbout,
             _ => null,
         },
     };
@@ -111,6 +113,9 @@ public sealed class TitleBar : Control
             if (HotButton == CaptionButton.Settings)
                 return GearBounds;
 
+            if (HotButton == CaptionButton.About)
+                return AboutBounds;
+
             if (HotButton == CaptionButton.Elevate)
                 return new D2D_RECT_F { left = ElevateLeft, top = Bounds.top, right = GearLeft, bottom = Bounds.bottom };
 
@@ -122,9 +127,11 @@ public sealed class TitleBar : Control
 
     private float NavigationLeft => Bounds.left + _brandWidth;
     private float NavigationRight => NavigationLeft + _navigationWidth * _navigation.Length * _scale;
-    private float GearLeft => Bounds.right - (_buttonWidth * _windowButtonCount + _gearWidth) * _scale;
+    private float AboutLeft => Bounds.right - (_buttonWidth * _windowButtonCount + _gearWidth) * _scale;
+    private float GearLeft => AboutLeft - _gearWidth * _scale;
     private float ElevateLeft => GearLeft - _gearWidth * _scale;
     public D2D_RECT_F GearBounds => new() { left = GearLeft, top = Bounds.top, right = GearLeft + _gearWidth * _scale, bottom = Bounds.bottom };
+    public D2D_RECT_F AboutBounds => new() { left = AboutLeft, top = Bounds.top, right = AboutLeft + _gearWidth * _scale, bottom = Bounds.bottom };
 
     public void Update(in D2D_RECT_F client, float scale)
     {
@@ -138,7 +145,7 @@ public sealed class TitleBar : Control
             return HitClient;
 
         // the icon and the name drag the window like the rest of the caption.
-        if (x >= NavigationLeft && x < NavigationRight || CrumbPartAt(x, y) >= 0 || ButtonAt(x, y) is CaptionButton.Settings or CaptionButton.Elevate)
+        if (x >= NavigationLeft && x < NavigationRight || CrumbPartAt(x, y) >= 0 || ButtonAt(x, y) is CaptionButton.Settings or CaptionButton.Elevate or CaptionButton.About)
             return HitClient;
 
         var width = _buttonWidth * _scale;
@@ -159,7 +166,10 @@ public sealed class TitleBar : Control
         if (!Contains(x, y))
             return CaptionButton.None;
 
-        if (x >= GearLeft && x < GearLeft + _gearWidth * _scale)
+        if (x >= AboutLeft && x < AboutLeft + _gearWidth * _scale)
+            return CaptionButton.About;
+
+        if (x >= GearLeft && x < AboutLeft)
             return CaptionButton.Settings;
 
         if (x >= ElevateLeft && x < GearLeft)
@@ -267,6 +277,7 @@ public sealed class TitleBar : Control
 
         DrawGlyphButton(context, resources, ref _elevateHover, CaptionButton.Elevate, glyphs.Shield, ElevateLeft, _gearWidth);
         DrawGlyphButton(context, resources, ref _gearHover, CaptionButton.Settings, glyphs.Settings, GearLeft, _gearWidth);
+        DrawGlyphButton(context, resources, ref _aboutHover, CaptionButton.About, glyphs.Info, AboutLeft, _gearWidth);
         var width = _buttonWidth * _scale;
         DrawWindowButton(context, resources, HitMinimize, Bounds.right - width * 3, width);
         DrawWindowButton(context, resources, HitMaximize, Bounds.right - width * 2, width);

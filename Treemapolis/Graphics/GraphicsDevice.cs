@@ -193,7 +193,7 @@ public sealed class GraphicsDevice : InterlockedComObject<ID3D12Device>
                     continue;
 
                 var message = (D3D12_MESSAGE*)pointer;
-                Report(message->Severity, message->ID, Marshal.PtrToStringAnsi(message->pDescription) ?? string.Empty);
+                Report(message->Severity, message->ID, Marshal.PtrToStringAnsi(message->pDescription.Value) ?? string.Empty);
             }
         }
         queue.ClearStoredMessages();

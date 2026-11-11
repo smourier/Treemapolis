@@ -1,4 +1,4 @@
-namespace Treemapolis;
+﻿namespace Treemapolis;
 
 public sealed class MainWindow : Window
 {
@@ -70,6 +70,7 @@ public sealed class MainWindow : Window
     private bool _restoringLastLocation;
     private readonly LegendPanel _legendPanel = new();
     private readonly SettingsMenu _menu = new();
+    private readonly AboutPanel _about = new();
     private readonly FolderPicker _picker = new();
     private readonly FolderWheel _wheel = new();
     private readonly ThumbnailLoader _thumbnails;
@@ -152,6 +153,7 @@ public sealed class MainWindow : Window
         };
         _wheel.Chosen = GoToFolder;
         _wheel.Previewed = PreviewFolder;
+        _about.LinkPressed = OpenLink;
         ApplySettings();
         if (options.Location == null && _settings.LastLocation != null)
         {
@@ -200,6 +202,7 @@ public sealed class MainWindow : Window
     public HudPanel TooltipPanel => _tooltipPanel;
     public LegendPanel LegendPanel => _legendPanel;
     public SettingsMenu Menu => _menu;
+    public AboutPanel About => _about;
     public FolderPicker Picker => _picker;
     public FolderWheel Wheel => _wheel;
     public Settings Settings => _settings;
@@ -363,6 +366,9 @@ public sealed class MainWindow : Window
         UpdateIsland();
         HandlePicks();
         UpdateHud();
+
+        // the city of the about box moves on its own, every frame of the window is a frame of the chrome while it is up.
+        _chromeDirty |= _about.IsOpen;
 
         _camera.Terrain = _renderer.Layout;
         _renderer.EffectScale = DpiScale;
@@ -744,6 +750,7 @@ public sealed class MainWindow : Window
             _wheel.Render(context, resources);
             _menu.Render(context, resources);
             _picker.Render(context, resources);
+            _about.Render(context, resources, new D2D_RECT_F { left = bounds.left, top = ChromeTop, right = bounds.right, bottom = bounds.bottom }, seconds);
         }, readBack);
         _chromeAnimating = resources.Animating;
         return pixels;
@@ -1076,6 +1083,27 @@ public sealed class MainWindow : Window
         Invalidate(null, false);
     }
 
+    public void OpenAbout()
+    {
+        CloseMenu();
+        _about.Open();
+        RequestPick(-1, -1, PickAction.Hover);
+        _chromeDirty = true;
+        Invalidate(null, false);
+    }
+
+    private void OpenLink(string address)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(address) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            Application.TraceWarning($"'{address}' could not be opened: {ex.Message}");
+        }
+    }
+
     private List<MenuEntry> BuildSettingsEntries() =>
     [
         new MenuEntry
@@ -1330,6 +1358,10 @@ public sealed class MainWindow : Window
 
             case CaptionButton.Settings:
                 OpenSettingsMenu();
+                break;
+
+            case CaptionButton.About:
+                OpenAbout();
                 break;
 
             case CaptionButton.Search:
@@ -1949,7 +1981,7 @@ public sealed class MainWindow : Window
         Close();
     }
 
-    private Control? OpenPopup => _menu.IsOpen ? _menu : _picker.IsOpen ? _picker : _wheel.IsOpen ? _wheel : null;
+    private Control? OpenPopup => _about.IsOpen ? _about : _menu.IsOpen ? _menu : _picker.IsOpen ? _picker : _wheel.IsOpen ? _wheel : null;
 
     private bool IsOverChrome(POINT point) => OpenPopup != null || _titleBar.Contains(point.x, point.y);
 
@@ -2004,6 +2036,7 @@ public sealed class MainWindow : Window
         _menu.Close();
         _picker.Close();
         _wheel.Close();
+        _about.Close();
         _chromeDirty = true;
         Invalidate(null, false);
     }
