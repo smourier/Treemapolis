@@ -1,4 +1,4 @@
-# <img src="media/icon.png" width="48" height="48" alt="" align="top"> Treemapolis
+﻿# <img src="media/icon.png" width="48" height="48" alt="" align="top"> Treemapolis
 
 **Your disks, as a city you can fly through.** Treemapolis turns the Windows shell namespace into a 3D treemap: every folder is a
 slab, every file a building as big as it weighs on disk. It is a technology demo of DirectX 12 driven from C# and .NET NativeAOT,
@@ -149,7 +149,7 @@ NativeAOT. The same approach and the same libraries, taken from a flat list of f
 * **Labels** rasterized once into a GPU atlas, **thumbnails** in a bindless texture array, **effects** either as a post pass or as
   anti aliased screen space lines drawn with the scene.
 * **.NET NativeAOT**, with interop through the [DirectNAot](https://github.com/smourier/DirectNAot),
-  [ShellN](https://github.com/smourier/ShellBat) and [WicNet](https://github.com/smourier/WicNet) NuGet packages. Shaders are
+  [ShellN](https://github.com/smourier/ShellN) and [WicNet](https://github.com/smourier/WicNet) NuGet packages. Shaders are
   compiled at build time with DXC, from its NuGet package.
 
 ## Requirements

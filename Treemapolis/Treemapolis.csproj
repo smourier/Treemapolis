@@ -44,10 +44,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="DirectNAot" Version="1.8.0" />
-		<PackageReference Include="DirectNAot.Extensions" Version="1.8.0" />
-		<PackageReference Include="ShellN" Version="1.2.0" />
-		<PackageReference Include="ShellN.Extensions" Version="1.2.0" />
+		<PackageReference Include="DirectNAot" Version="1.8.1" />
+		<PackageReference Include="DirectNAot.Extensions" Version="1.8.1" />
+		<PackageReference Include="ShellN" Version="1.2.1" />
+		<PackageReference Include="ShellN.Extensions" Version="1.2.1" />
 		<PackageReference Include="WicNetCore" Version="1.9.9" />
 		<!-- held at 1.8 on purpose, the shaders were only verified on the Windows 10 D3D12 runtime and its WARP as built by this compiler. -->
 		<!-- the shaders need nothing newer than shader model 6.0, so moving on means checking every pipeline on Windows 10 again first. -->
